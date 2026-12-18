@@ -468,7 +468,7 @@ function App() {
             <SocialLinks />
             <p className="role">
               Neuroscience PhD candidate and advocate for{' '}
-              <a href="#open-science">open and reproducible science</a> in neuroimaging and neurolinguistics.
+              <a href="#open-science">open and reproducible science</a> in academia
             </p>
             <a className="primary-link" href="#about">
               Learn more <ArrowDownRight size={19} />
