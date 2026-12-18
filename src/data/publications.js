@@ -1,5 +1,15 @@
 export const publications = [
   {
+    year: '—',
+    title: 'Mapping multiple forms to many meanings: Effects of cross-linguistic colexification on semantic knowledge structure in multilingual speakers',
+    authors: 'Licata, A. E., Leitner, M., Kepinska, O., Berthele, R., Golestani, N. & Borghesani, V.',
+    journal: 'Bilingualism: Language and Cognition · Stage 2 Registered Report submitted',
+    type: 'Multilingual semantics',
+    href: 'https://osf.io/uc3vg/',
+    format: 'OSF project',
+    featured: true,
+  },
+  {
     year: '2026',
     title: 'A pre-registered scoping review of neuroimaging evidence concerning lexico-semantic processing in multilingual speakers',
     authors: 'Licata, A. E., Bouffier, M. & Borghesani, V.',
@@ -7,6 +17,10 @@ export const publications = [
     type: 'Multilingual semantics',
     href: 'https://doi.org/10.1016/j.neubiorev.2026.106591',
     featured: true,
+    resources: [
+      ['Preregistration', 'https://osf.io/9jstu/'],
+      ['OSF project', 'https://osf.io/5xefc/'],
+    ],
   },
   {
     year: '2026',
@@ -15,6 +29,10 @@ export const publications = [
     journal: 'Frontiers in Computational Neuroscience · 20 · 1765249',
     type: 'Open science',
     href: 'https://doi.org/10.3389/fncom.2026.1765249',
+    resources: [
+      ['Data', 'https://osf.io/9cy6a/'],
+      ['Code', 'https://github.com/WomenInNeuroscience/funders_project'],
+    ],
     featured: true,
   },
   {
@@ -24,6 +42,8 @@ export const publications = [
     journal: 'MetaArXiv · preprint',
     type: 'Open science',
     href: 'https://doi.org/10.31222/osf.io/swg38_v1',
+    format: 'Preprint',
+    resources: [['OSF project', 'https://osf.io/2aquv/']],
   },
   {
     year: '2025',
@@ -32,6 +52,7 @@ export const publications = [
     journal: 'Brain · 148(3) · 833–844',
     type: 'Clinical neuroscience',
     href: 'https://doi.org/10.1093/brain/awae298',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11884757/']],
   },
   {
     year: '2024',
@@ -40,6 +61,7 @@ export const publications = [
     journal: 'Brain · 147(2) · 607–626',
     type: 'Clinical neuroscience',
     href: 'https://doi.org/10.1093/brain/awad327',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10834255/']],
   },
   {
     year: '2024',
@@ -48,6 +70,7 @@ export const publications = [
     journal: 'Cortex · 171 · 165–177',
     type: 'Clinical neuroscience',
     href: 'https://doi.org/10.1016/j.cortex.2023.10.011',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10922977/']],
   },
   {
     year: '2023',
@@ -56,6 +79,7 @@ export const publications = [
     journal: 'Human Brain Mapping · 44 · 4833–4847',
     type: 'Clinical neuroscience',
     href: 'https://doi.org/10.1002/hbm.26408',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10472914/']],
   },
   {
     year: '2023',
@@ -64,6 +88,7 @@ export const publications = [
     journal: 'Human Brain Mapping · 44(11) · 4390–4406',
     type: 'Clinical neuroscience',
     href: 'https://doi.org/10.1002/hbm.26388',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10318204/']],
   },
   {
     year: '2023',
@@ -72,6 +97,7 @@ export const publications = [
     journal: 'Brain Communications · 5(2) · fcad077',
     type: 'Clinical neuroscience',
     href: 'https://doi.org/10.1093/braincomms/fcad077',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10082556/']],
   },
   {
     year: '2023',
@@ -80,6 +106,7 @@ export const publications = [
     journal: 'NeuroImage: Clinical · 37 · 103329',
     type: 'Clinical neuroscience',
     href: 'https://doi.org/10.1016/j.nicl.2023.103329',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9883295/']],
   },
   {
     year: '2022',
@@ -88,5 +115,58 @@ export const publications = [
     journal: 'Frontiers in Psychology · 13 · 887591',
     type: 'Clinical neuroscience',
     href: 'https://doi.org/10.3389/fpsyg.2022.887591',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9267767/']],
+  },
+  {
+    year: '2022',
+    title: 'Visual and social differences in dyslexia: Deep phenotyping of four cases with spared phonology',
+    authors: 'Palser, E. R., Miller, Z. A., Licata, A. E., Yabut, N. A., et al.',
+    journal: 'Neurocase',
+    type: 'Clinical neuroscience',
+    href: 'https://doi.org/10.1080/13554794.2022.2145905',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9957930/']],
+  },
+  {
+    year: '2022',
+    title: 'Cortical dynamics of speech feedback control in non-fluent Primary Progressive Aphasia',
+    authors: 'Kothare, H., Ranasinghe, K. G., Hinkley, L. B., Mizuiri, D., Licata, A. E., et al.',
+    journal: 'bioRxiv · preprint',
+    type: 'Clinical neuroscience',
+    href: 'https://doi.org/10.1101/2022.07.28.501928',
+    format: 'Preprint',
+  },
+  {
+    year: '2021',
+    title: 'Cortically constrained shape recognition: Automated white matter tract segmentation validated in the pediatric brain',
+    authors: 'Jordan, K. M., Lauricella, M., Licata, A. E., Sacco, S., et al.',
+    journal: 'Journal of Neuroimaging · 31(4) · 758–772',
+    type: 'Clinical neuroscience',
+    href: 'https://doi.org/10.1111/jon.12854',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12057640/']],
+  },
+  {
+    year: '2020',
+    title: 'Variability of clinical syndromes and cerebral glucose metabolism in symptomatic frontotemporal lobar degeneration associated with progranulin mutations',
+    authors: 'Licata, A. E., Grimmer, T., Winkelmann, J., Wagner, M., et al.',
+    journal: 'Amyotrophic Lateral Sclerosis and Frontotemporal Degeneration · 21(5–6) · 389–395',
+    type: 'Clinical neuroscience',
+    href: 'https://doi.org/10.1080/21678421.2020.1779302',
+  },
+  {
+    year: '2019',
+    title: 'FDG-PET underscores the key role of the thalamus in frontotemporal lobar degeneration caused by C9ORF72 mutations',
+    authors: 'Diehl-Schmid, J., Licata, A. E., Goldhardt, O., Förstl, H., et al.',
+    journal: 'Translational Psychiatry · 9',
+    type: 'Clinical neuroscience',
+    href: 'https://doi.org/10.1038/s41398-019-0381-1',
+    resources: [['Full text', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6355852/']],
+  },
+  {
+    year: '2018',
+    title: 'Functional Decline in Alzheimer’s Disease: A Continuum',
+    authors: 'Grimmer, T. & Licata, A. E.',
+    journal: 'Journal of the American Geriatrics Society · 66(12) · 2239–2240',
+    type: 'Clinical neuroscience',
+    href: 'https://doi.org/10.1111/jgs.15668',
   },
 ]

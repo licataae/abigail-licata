@@ -42,18 +42,29 @@ const experiences = [
   },
 ]
 
+const leadership = [
+  ['2027', 'Global ReproducibiliTea Steering Committee', 'Incoming co-chair'],
+  ['2025–present', 'actionuni der Schweizer Mittelbau', 'Working group member · Open Science delegation', [['Delegates', 'https://actionuni.ch/delegates/']]],
+  ['2025–present', 'Global ReproducibiliTea Steering Committee', 'Member', [['Meet the committee', 'https://reproducibilitea.org/jc/2026/01/26/ReproducibiliTea-In-2026.html']]],
+  ['2024–present', 'Swiss Reproducibility Network Academy', 'Member', [['Academy', 'https://www.swissrn.org/contents/academy/index.html']]],
+  ['2022–present', 'Swiss Reproducibility Network · Geneva Node', 'Member', [['Geneva team', 'https://www.unige.ch/swissrn/team']]],
+]
+
+const events = [
+  ['2026', 'Open and Reproducible Science Day for Early-Career Researchers', 'Co-organizer', [['Event program', 'https://agenda.unige.ch/events/view/46890']]],
+  ['2026', 'ReproducibiliTea Global Conference', 'Co-organizer', [['Conference program', 'https://reproducibilitea.org/conference2026/']]],
+  ['2024–2025', 'R Quarto Workshop for Reproducible Research', 'Co-organizer', [
+    ['2024 workshop', 'https://www.swissrn.org/contents/news/posts/2024-09-17/WorkshopDynamicReporting.html'],
+    ['2025 workshop', 'https://www.swissrn.org/contents/news/posts/2025-10-15/workshop.html'],
+  ]],
+  ['2023–2027', 'ReproducibiliTea Journal Club Geneva', 'Co-organizer', [['Geneva on OSF', 'https://osf.io/khv7m/']]],
+  ['2022', 'Brainhack Geneva', 'Local event organizer', [['Event details', 'https://agenda.unige.ch/events/view/34945']]],
+]
+
 const outreachItems = [
-  ['2027', 'Global ReproducibiliTea Steering Committee', 'Co-Chair'],
-  ['2026', 'Open and Reproducible Science Day for Early-Career Researchers', 'Co-organizer'],
-  ['2025–present', 'actionuni der Schweizer Mittelbau', 'Open Science Working Group Member'],
-  ['2025–present', 'Global ReproducibiliTea Steering Committee', 'Steering Committee Member'],
+  ['2026', 'Small World of Words Geneva Workshop', 'Lead organizer', [['Small World of Words', 'https://smallworldofwords.org/fr/project']]],
   ['2025–present', 'Lemanic Neuroscience Doctoral School', 'Student Representative'],
-  ['2024–2025', 'R Quarto Workshop for Reproducible Research', 'Co-organizer'],
-  ['2024–present', 'Swiss Reproducibility Network Academy', 'Member'],
-  ['2023–present', 'ReproducibiliTea Journal Club Geneva', 'Co-organizer'],
-  ['2022–present', 'Swiss Reproducibility Network · Geneva Node', 'Member'],
   ['2022–2025', 'Women in Neuroscience Repository', 'Board Member'],
-  ['2022', 'Brainhack Geneva', 'Local Event Organizer'],
   ['2016–2018', 'Elite Network of Bavaria', 'Member'],
   ['2015–2016', 'Fossil Free UC', 'Member'],
   ['2014–2016', 'University of Cincinnati NeuroSociety', 'Member'],
@@ -61,8 +72,9 @@ const outreachItems = [
 ]
 
 const grants = [
+  ['2026', 'Open Research Data Grant', 'University of Geneva'],
   ['2025', 'Grant supporting Open Science Education', 'University of Geneva'],
-  ['2025', 'Jean Falk-Vairant Award', 'Lemanic Neuroscience Doctoral School'],
+  ['2025', 'Jean Falk-Vairant Award', 'Lemanic Neuroscience Doctoral School', [['Award recipients', 'https://wp.unil.ch/lemanicneuroscience/laureats-laureates/']]],
   ['2025', 'Doc-Mobility Research Grant', 'University of Geneva'],
   ['2017–2019', 'German Academic Exchange Service Scholarship', 'DAAD'],
   ['2016', 'Arthur Bills Award for Outstanding Undergraduate Research', 'University of Cincinnati'],
@@ -73,7 +85,7 @@ const grants = [
 const teachingItems = [
   ['2026', 'Graduate Teaching Assistant', 'La sémantique : entre le langage et la mémoire · University of Geneva'],
   ['2024–present', 'Graduate Teaching Assistant', 'Cognitive Neuroscience of Language · University of Geneva'],
-  ['2023–present', 'Mentorship', 'Nine students within the Cognitive Psychology and Neuroscience programs at the University of Geneva'],
+  ['2023–present', 'Mentorship', 'Ten master’s students at the University of Geneva · Seven in cognitive psychology and three in neuroscience'],
   ['Spring 2016', 'Undergraduate Teaching Assistant', 'PSYC5059 · Research Methods in Neuropsychology · University of Cincinnati'],
 ]
 
@@ -81,9 +93,10 @@ const navItems = [
   ['About', 'about'],
   ['Experience', 'experience'],
   ['Publications', 'publications'],
-  ['Outreach', 'outreach'],
+  ['Open Science', 'open-science'],
   ['Grants & Awards', 'grants'],
   ['Teaching & Mentoring', 'teaching'],
+  ['Outreach', 'outreach'],
 ]
 
 function mulberry32(seed) {
@@ -305,15 +318,28 @@ function ExperienceMap() {
   )
 }
 
-function ProfileList({ items }) {
+function ResourceLinks({ links }) {
+  return (
+    <div className="resource-links">
+      {links.map(([label, href]) => (
+        <a href={href} key={href} target="_blank" rel="noreferrer">
+          {label} <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  )
+}
+
+function ProfileList({ items, Heading = 'h3' }) {
   return (
     <div className="profile-list">
-      {items.map(([period, title, detail]) => (
+      {items.map(([period, title, detail, links]) => (
         <article key={`${period}-${title}`}>
           <span>{period}</span>
           <div>
-            <h3>{title}</h3>
-            <p>{detail}</p>
+            <Heading>{title}</Heading>
+            {detail && <p>{detail}</p>}
+            {links && <ResourceLinks links={links} />}
           </div>
         </article>
       ))}
@@ -333,7 +359,9 @@ function SocialLinks() {
         </svg>
       ),
     },
-    { label: 'ORCID', href: 'https://orcid.org/my-orcid?orcid=0000-0003-2278-0856', icon: <span className="social-lettermark">iD</span> },
+    { label: 'GitHub', href: 'https://github.com/licataae', icon: <span className="social-lettermark">GH</span> },
+    { label: 'Open Science Framework', href: 'https://osf.io/57nkx/', icon: <span className="social-lettermark">OSF</span> },
+    { label: 'ORCID', href: 'https://orcid.org/0000-0003-2278-0856', icon: <span className="social-lettermark">iD</span> },
     { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Abigail-Licata?ev=hdr_xprf', icon: <span className="social-lettermark">RG</span> },
     { label: 'Email Abigail Licata', href: 'mailto:alicata3098@gmail.com', icon: <Mail size={17} /> },
   ]
@@ -355,6 +383,73 @@ function SocialLinks() {
   )
 }
 
+function publicationLinks(item) {
+  return [[item.format || 'Article', item.href], ...(item.resources ?? [])]
+}
+
+const openResearch = publications
+  .filter(item => item.type === 'Open science')
+  .map(item => [item.year, item.title, item.journal, publicationLinks(item)])
+
+const topics = ['All', ...new Set(publications.map(item => item.type))]
+
+function Publications() {
+  const [filter, setFilter] = useState('All')
+  const visible = publications.filter(item => filter === 'All' || item.type === filter)
+
+  return (
+    <section className="publications-section" id="publications" aria-labelledby="publications-title">
+      <div className="publications-heading">
+        <div>
+          <span className="section-index">03</span>
+          <h2 id="publications-title">Publications</h2>
+        </div>
+        <a
+          className="scholar-link"
+          href="https://scholar.google.com/scholar?q=%22Abigail+E.+Licata%22"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Search on Google Scholar <ArrowUpRight size={16} />
+        </a>
+      </div>
+
+      <div className="publication-filters" role="group" aria-label="Filter publications by topic">
+        {topics.map(topic => (
+          <button type="button" key={topic} aria-pressed={filter === topic} onClick={() => setFilter(topic)}>
+            {topic}
+          </button>
+        ))}
+      </div>
+      <div className="publication-list">
+        {visible.map((publication, index) => (
+          <article className={publication.featured ? 'publication is-featured' : 'publication'} key={publication.href}>
+            <span className="publication-number">{String(index + 1).padStart(2, '0')}</span>
+            <span className="publication-year">{publication.year}</span>
+            <div className="publication-copy">
+              <span className="publication-type">{publication.type}</span>
+              <h3>{publication.title}</h3>
+              <p>{publication.authors}</p>
+              <p className="publication-journal">{publication.journal}</p>
+              <ResourceLinks links={publicationLinks(publication)} />
+            </div>
+            <a
+              className="publication-link"
+              href={publication.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${publication.format || 'Article'} – ${publication.title}`}
+              title={publication.format || 'Article'}
+            >
+              <ArrowUpRight size={20} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function App() {
   return (
     <div className="site-shell" id="top">
@@ -371,7 +466,10 @@ function App() {
           <div className="hero-copy">
             <h1 id="hero-title">Abigail Licata</h1>
             <SocialLinks />
-            <p className="role">PhD candidate in neuroscience at the University of Geneva.</p>
+            <p className="role">
+              Neuroscience PhD candidate and advocate for{' '}
+              <a href="#open-science">open and reproducible science</a> in neuroimaging and neurolinguistics.
+            </p>
             <a className="primary-link" href="#about">
               Learn more <ArrowDownRight size={19} />
             </a>
@@ -401,11 +499,10 @@ function App() {
               neuroimaging with behavioral and neuropsychological assessments to study
               language function across the lifespan. My key interests include language
               impairment in primary progressive aphasia, cross-linguistic transfer in
-              multilingualism, and the neural basis of lexical-semantic knowledge. I am
-              heavily engaged in the open science movement, volunteering with several
-              organizations and co-organizing events that help researchers engage with and
-              learn about FAIR practices in psychology and neuroscience. I also am a collaborator
-              in the{' '}
+              multilingualism, and the neural basis of lexical-semantic knowledge. I co-organize the{' '}
+              <a href="#open-science">ReproducibiliTea journal club in Geneva</a>, where
+              we discuss how to make research easier to understand, share and reproduce.
+              I also collaborate on the{' '}
               <a
                 href="https://smallworldofwords.org/fr/project"
                 target="_blank"
@@ -437,53 +534,36 @@ function App() {
           <ExperienceMap />
         </section>
 
-        <section className="publications-section" id="publications" aria-labelledby="publications-title">
-          <div className="publications-heading">
-            <div>
-              <span className="section-index">03</span>
-              <h2 id="publications-title">Publications</h2>
-            </div>
-            <a
-              className="scholar-link"
-              href="https://scholar.google.com/scholar?q=%22Abigail+E.+Licata%22"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Search on Google Scholar <ArrowUpRight size={16} />
-            </a>
-          </div>
+        <Publications />
 
-          <div className="publication-list">
-            {publications.map((publication, index) => (
-              <article className={publication.featured ? 'publication is-featured' : 'publication'} key={publication.href}>
-                <span className="publication-number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="publication-year">{publication.year}</span>
-                <div className="publication-copy">
-                  <span className="publication-type">{publication.type}</span>
-                  <h3>{publication.title}</h3>
-                  <p>{publication.authors}</p>
-                  <p className="publication-journal">{publication.journal}</p>
-                </div>
-                <a
-                  className="publication-link"
-                  href={publication.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open publication: ${publication.title}`}
-                >
-                  <ArrowUpRight size={20} />
-                </a>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="profile-section" id="outreach" aria-labelledby="outreach-title">
+        <section className="profile-section" id="open-science" aria-labelledby="open-science-title">
           <div className="profile-section-heading">
             <span className="section-index">04</span>
-            <h2 id="outreach-title">Outreach</h2>
+            <h2 id="open-science-title">Open Science</h2>
+            <p>I work with academic staff of all stages to make neuroimaging and psychology methods easier to share and our results easier to reproduce.</p>
+            <p>At the local level in Geneva, I co-organize journal clubs and events focused on open science. At the national level, I am a working group member in the Open Science delegation of actionuni Switzerland. At the global level, I am a ReproducibiliTea steering committee member (2025-) and co-chair of the organization (2027).</p>
+            <p>Explore my research on how multilingual speakers resolve ambiguity.</p>
+            <ResourceLinks links={[['MEG study on OSF', 'https://osf.io/7ychv/']]} />
+            <p>Starting a journal club of your own?</p>
+            <ResourceLinks links={[['ReproducibiliTea starter pack', 'https://osf.io/3ed8x/']]} />
           </div>
-          <ProfileList items={outreachItems} />
+          <div className="science-groups">
+            <h3>Leadership &amp; advocacy</h3>
+            <ProfileList Heading="h4" items={leadership} />
+            <h3>Community &amp; education</h3>
+            <ProfileList Heading="h4" items={events} />
+            <h3>Open science research</h3>
+            <ProfileList Heading="h4" items={openResearch} />
+            <details className="science-training">
+              <summary>Selected training in open science and data management</summary>
+              <ProfileList items={[
+                ['Jan 2027', 'Open Science: Sharing Your Research with the World', 'TU Delft · Upcoming online course'],
+                ['Dec 2026', 'Workshop on Open Research Data Management', 'University of Geneva'],
+                ['Feb 2026', 'Managing Research Data as a Junior Scientist', 'University of Geneva'],
+                ['Sep 2025', 'Workshop on SNSF Data Management Plans', ''],
+              ]} />
+            </details>
+          </div>
         </section>
 
         <section className="profile-section" id="grants" aria-labelledby="grants-title">
@@ -500,6 +580,14 @@ function App() {
             <h2 id="teaching-title">Teaching &amp; Mentoring</h2>
           </div>
           <ProfileList items={teachingItems} />
+        </section>
+
+        <section className="profile-section" id="outreach" aria-labelledby="outreach-title">
+          <div className="profile-section-heading">
+            <span className="section-index">07</span>
+            <h2 id="outreach-title">Community &amp; Outreach</h2>
+          </div>
+          <ProfileList items={outreachItems} />
         </section>
       </main>
 
