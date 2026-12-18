@@ -542,10 +542,6 @@ function App() {
             <h2 id="open-science-title">Open Science</h2>
             <p>I work with academic staff of all stages to make neuroimaging and psychology methods easier to share and our results easier to reproduce.</p>
             <p>At the local level in Geneva, I co-organize journal clubs and events focused on open science. At the national level, I am a working group member in the Open Science delegation of actionuni Switzerland. At the global level, I am a ReproducibiliTea steering committee member (2025-) and co-chair of the organization (2027).</p>
-            <p>Explore my research on how multilingual speakers resolve ambiguity.</p>
-            <ResourceLinks links={[['MEG study on OSF', 'https://osf.io/7ychv/']]} />
-            <p>Starting a journal club of your own?</p>
-            <ResourceLinks links={[['ReproducibiliTea starter pack', 'https://osf.io/3ed8x/']]} />
           </div>
           <div className="science-groups">
             <h3>Leadership &amp; advocacy</h3>
