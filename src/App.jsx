@@ -6,33 +6,33 @@ const assetPath = (filename) => `${import.meta.env.BASE_URL}${filename}`
 
 const experiences = [
   {
-    city: 'Geneva', country: 'Switzerland',
+    city: 'Geneva', country: 'Switzerland', point: [83.5, 29.8], label: 'left',
     entries: [
       ['2024–present', 'Graduate Teaching Assistant', 'University of Geneva'],
       ['2022–present', 'Ph.D. in Neuroscience · Graduate Research Assistant', 'University of Geneva · NoCE Lab'],
     ],
   },
   {
-    city: 'San Sebastián', country: 'Spain',
+    city: 'San Sebastián', country: 'Spain', point: [78.9, 32.8], label: 'below',
     entries: [['Summer 2025', 'Guest Researcher', 'Brain Rhythms and Cognition Lab · Basque Center on Cognition, Brain and Language']],
   },
   {
-    city: 'San Francisco', country: 'USA',
+    city: 'San Francisco', country: 'USA', point: [10.1, 38.4], label: 'below',
     entries: [['2020–2022', 'Staff Research Associate III · Imaging Data Assistant', 'UCSF Memory and Aging Center · ALBA Lab']],
   },
   {
-    city: 'Baltimore', country: 'USA',
+    city: 'Baltimore', country: 'USA', point: [36.2, 36.9], label: 'right',
     entries: [['Summer 2019', 'Guest Researcher', 'Language Neuromodulation Lab · Johns Hopkins School of Medicine']],
   },
   {
-    city: 'Munich', country: 'Germany',
+    city: 'Munich', country: 'Germany', point: [86.6, 27.8], label: 'right',
     entries: [
       ['2017–2019', 'Graduate Research Assistant', 'Klinikum rechts der Isar · TUM'],
       ['2016–2018', 'M.Sc. in Neuro-Cognitive Psychology', 'Ludwig Maximilian University of Munich'],
     ],
   },
   {
-    city: 'Cincinnati', country: 'USA',
+    city: 'Cincinnati', country: 'USA', point: [31.7, 37.1], label: 'above',
     entries: [
       ['Spring 2016', 'Undergraduate Teaching Assistant', 'University of Cincinnati'],
       ['2015–2016', 'Laboratory Manager', 'Laboratory for Cognitive and Affective Neuropsychology'],
@@ -43,7 +43,9 @@ const experiences = [
 ]
 
 const outreachItems = [
-  ['2025–present', 'actionuni der Schweizer Mittelbau', 'Open Science Delegate'],
+  ['2027', 'Global ReproducibiliTea Steering Committee', 'Co-Chair'],
+  ['2026', 'Open and Reproducible Science Day for Early-Career Researchers', 'Co-organizer'],
+  ['2025–present', 'actionuni der Schweizer Mittelbau', 'Open Science Working Group Member'],
   ['2025–present', 'Global ReproducibiliTea Steering Committee', 'Steering Committee Member'],
   ['2025–present', 'Lemanic Neuroscience Doctoral School', 'Student Representative'],
   ['2024–2025', 'R Quarto Workshop for Reproducible Research', 'Co-organizer'],
@@ -69,8 +71,9 @@ const grants = [
 ]
 
 const teachingItems = [
+  ['2026', 'Graduate Teaching Assistant', 'La sémantique : entre le langage et la mémoire · University of Geneva'],
   ['2024–present', 'Graduate Teaching Assistant', 'Cognitive Neuroscience of Language · University of Geneva'],
-  ['2023–present', 'Mentorship', 'Five students within the Cognitive Psychology and Neuroscience programs at the University of Geneva'],
+  ['2023–present', 'Mentorship', 'Nine students within the Cognitive Psychology and Neuroscience programs at the University of Geneva'],
   ['Spring 2016', 'Undergraduate Teaching Assistant', 'PSYC5059 · Research Methods in Neuropsychology · University of Cincinnati'],
 ]
 
@@ -251,31 +254,51 @@ function Header() {
 }
 
 function ExperienceMap() {
+  const [active, setActive] = useState(experiences[0])
+
+  function cityButton(place, marker) {
+    // The map SVG uses a 100 × 62 viewBox.
+    const [x, y] = place.point
+    const select = () => setActive(place)
+    return (
+      <button
+        type="button"
+        key={place.city}
+        className={marker ? `map-marker label-${place.label}` : 'city-option'}
+        style={marker ? { left: `${x}%`, top: `${y / 62 * 100}%` } : undefined}
+        aria-pressed={active === place}
+        aria-controls="city-details"
+        onPointerEnter={(event) => {
+          if (event.pointerType === 'mouse') select()
+        }}
+        onFocus={select}
+        onClick={select}
+      >
+        <span>{place.city}</span>
+      </button>
+    )
+  }
+
   return (
     <div className="experience-layout">
       <div className="experience-map">
-        <img
-          className="map-geography"
-          src={assetPath('atlantic-map.svg')}
-          alt="Map marking Geneva, San Sebastián, San Francisco, Baltimore, Munich and Cincinnati."
-        />
+        <img className="map-geography" src={assetPath('atlantic-map.svg')} alt="" />
+        {experiences.map(place => cityButton(place, true))}
       </div>
-
-      <div className="experience-list">
-        {experiences.map((experience) => (
-          <div className="experience-group" key={experience.city}>
-            <div className="experience-group-heading">
-              <span>{experience.city}</span>
-              <small>{experience.country}</small>
-            </div>
-            {experience.entries.map(([period, role, organization]) => (
-              <article key={`${period}-${role}`}>
-                <span>{period}</span>
-                <h3>{role}</h3>
-                <p>{organization}</p>
-              </article>
-            ))}
-          </div>
+      <div className="city-options">
+        {experiences.map(place => cityButton(place, false))}
+      </div>
+      <div className="experience-group" id="city-details" aria-live="polite" aria-atomic="true">
+        <div className="experience-group-heading">
+          <span>{active.city}</span>
+          <small>{active.country}</small>
+        </div>
+        {active.entries.map(([period, role, organization]) => (
+          <article key={role}>
+            <span>{period}</span>
+            <h3>{role}</h3>
+            <p>{organization}</p>
+          </article>
         ))}
       </div>
     </div>
